@@ -75,7 +75,7 @@ Decoupling is a design principle that aims to reduce dependencies between differ
     - Define clear and well-documented interfaces for modules. This allows different modules to communicate through standardized contracts without needing to know the internal details of each other.
 2. Abstraction:
     - Use abstraction to hide the implementation details of a component. This allows changes to be made to the underlying implementation without affecting the components that depend on it.
-3. Dependency Injection:
+3. [Dependency Injection](SOLID#dependency-injection):
     - Instead of hardcoding dependencies within a module, inject them from the outside. This reduces the module's reliance on specific implementations and makes it easier to swap out components.
 4. Inversion of Control (IoC) Containers:
     - IoC containers manage the creation and lifetime of objects, allowing dependencies to be injected automatically. This promotes a loosely coupled design by removing the responsibility of object creation from the components.
