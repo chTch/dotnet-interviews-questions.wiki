@@ -126,6 +126,8 @@ In summary, while the Adapter pattern focuses on making two interfaces work toge
 **Purpose:**
 - **Intent**: The Factory Method pattern defines an interface for creating an object but lets subclasses alter the type of objects that will be created. It promotes loose coupling by allowing a class to delegate the responsibility of instantiating its objects to its subclasses.
 
+[Code](https://deviq.com/design-patterns/factory-method-pattern)
+
 ### Key Components:
 - **Creator**: Declares the factory method, which returns an object of a type (usually an interface) declared in the` Creator`.
 - **ConcreteCreator**: Implements the factory method to create an instance of a concrete product.
@@ -138,6 +140,8 @@ Consider a framework for document creation. The abstract Document class defines 
 ### Abstract Factory Pattern:
 **Purpose:**
 - **Intent**: The Abstract Factory pattern provides an interface for creating families of related or dependent objects without specifying their concrete classes. It helps ensure that the created objects are compatible and can work together.
+
+[Code](https://deviq.com/design-patterns/abstract-factory-pattern)
 
 ### Key Components:
 - **AbstractFactory**: Declares a set of methods for creating each type of product within a family of products.
