@@ -89,22 +89,22 @@ Implement Dependency Inversion Principle from SOLID.
 A dependency is an object that another object depends on.
 
  Dependency injection addresses these problems through: 
-	- The use of an interface or base class to abstract the dependency implementation.
-	- Registration of the dependency in a service container. 
-		ASP.NET Core provides a built-in service container, IServiceProvider.
-	- Injection of the service into the constructor of the class where it's used. 
-		The framework takes on the responsibility of creating an instance of the dependency and disposing of it when it's no longer needed.
+- The use of an interface or base class to abstract the dependency implementation.
+- Registration of the dependency in a service container. 
+  - ASP.NET Core provides a built-in service container, IServiceProvider.
+- Injection of the service into the constructor of the class where it's used. 
+  - The framework takes on the responsibility of creating an instance of the dependency and disposing of it when it's no longer needed.
 		
  Lifetime options in .net:
-	- Transient - Services are created each time they are requested. It gets a new instance of the injected object, on each request of this object.
-	- Scoped - Services are created on each request (once per request). 
-	- Singleton - Services are created once for the lifetime of the application. It uses the same instance for the whole application.
+- **Transient:**  Services are created each time they are requested. It gets a new instance of the injected object, on each request of this object.
+- **Scoped:** Services are created on each request (once per request). 
+- **Singleton:** Services are created once for the lifetime of the application. It uses the same instance for the whole application.
 	
  Design services for dependency injection:
 
-	- Avoid stateful, static classes and members. Avoid creating global state by designing apps to use singleton services instead.
-	- Avoid direct instantiation of dependent classes within services. Direct instantiation couples the code to a particular implementation.
-	- Make services small, well-factored, and easily tested.
+- Avoid stateful, static classes and members. Avoid creating global state by designing apps to use singleton services instead.
+- Avoid direct instantiation of dependent classes within services. Direct instantiation couples the code to a particular implementation.
+- Make services small, well-factored, and easily tested.
 	
  The problem is with the permitted dependencies
 
@@ -112,5 +112,5 @@ A dependency is an object that another object depends on.
  for example, through a transient service. 
  It may cause the service to have incorrect state when processing subsequent requests. It's fine to:
 
-	- Resolve a singleton service from a scoped or transient service.
-	- Resolve a scoped service from another scoped or transient service.
+- Resolve a singleton service from a scoped or transient service.
+- Resolve a scoped service from another scoped or transient service.
