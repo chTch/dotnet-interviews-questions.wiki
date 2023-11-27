@@ -9,3 +9,4 @@
 ## .Net Framework fundamentals
 * [Common dotnet](common-dotnet)
 * [value/ref types](valued-and-ref-types)
+* [GC](GC)
