@@ -42,4 +42,8 @@ However, it provides a valuable set of principles and patterns that can help dev
 
 ## Diagram
 
+TBD
+
 ## Clean Architecture
+
+TBD
