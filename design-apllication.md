@@ -89,9 +89,9 @@ Decoupling is a design principle that aims to reduce dependencies between differ
     - Decompose a system into independent services that communicate through well-defined interfaces. Each service is a separate entity with its own database and functionality, reducing dependencies between services.
 9. Microservices Architecture:
     - Similar to SOA, microservices architecture breaks down a system into small, independent services. Each microservice is responsible for a specific business capability and communicates with other microservices through APIs.
-10. [Adapter Pattern]():
+10. [Adapter Pattern](Paterns#adapter-vs-proxy):
     - Use the adapter pattern to convert the interface of a class into another interface that a client expects. This allows components with incompatible interfaces to work together.
-11. [Proxy Pattern]():
+11. [Proxy Pattern](Paterns#adapter-vs-proxy):
     - Introduce a proxy between components to control access, provide additional functionality, or act as a placeholder. This can help in decoupling the client from the real subject.
 12. Data Transfer Objects (DTOs):
     - Use DTOs to transfer data between different layers of an application. This helps decouple the data structure from the internal implementation.
