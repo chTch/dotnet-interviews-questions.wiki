@@ -75,3 +75,47 @@
 	- **Template Method**. The template method pattern is used to define the basic steps of an algorithm and allow the implementation of the individual steps to be changed.
 
 	- **Visitor**. The visitor pattern is used to separate a relatively complex set of structured data classes from the functionality that may be performed upon the data that they hold.
+
+## Adapter vs Proxy
+
+### Adapter Pattern:
+
+Purpose:
+
+**Intent**: The Adapter pattern allows the interface of an existing class to be used as another interface. It is often used to make existing classes work with others without modifying their source code.
+Key Components:
+- **Target**: This is the interface that the client expects.
+- **Adaptee**: This is the class that needs to be adapted to the Target interface.
+- **Adapter**: This is the class that bridges the Adaptee to the Target interface.
+
+Example Scenario:
+
+Suppose you have an old system that uses a class with a specific interface, and you want to use this class in a new system that expects a different interface. You can create an adapter class that implements the new interface and delegates calls to the old class.
+
+### Proxy Pattern:
+
+Purpose:
+
+**Intent**: The Proxy pattern provides a surrogate or placeholder for another object to control access to it. It is often used for controlling access, adding functionality, or deferring the instantiation of the real object.
+Key Components:
+- **Subject**: This is the interface that both the RealSubject and Proxy classes implement.
+- **RealSubject**: This is the real object that the Proxy represents. The Proxy forwards requests to the RealSubject, but it can add additional functionality.
+- **Proxy**: This is the class that acts as a surrogate for the RealSubject. It controls access to the RealSubject, adding behavior if necessary.
+
+Example Scenario:
+
+Consider a scenario where you have a large and resource-intensive object, and you want to control access to it. You can create a Proxy that creates the RealSubject only when necessary, performs logging, security checks, or other operations before delegating the request to the RealSubject.
+
+### Key Differences:
+
+1. Purpose:
+    - **Adapter**: It is used to make two existing interfaces work together.
+    - **Proxy**: It is used to control access to an object, add functionality, or defer its instantiation.
+2. Relationship with Real Object:
+    - **Adapter**: Acts as a bridge between two incompatible interfaces.
+    - **Proxy**: Acts as a placeholder for another object, controlling access to it.
+3. Modification vs. Control:
+    - **Adapter**: Modifies the interface of an existing class.
+    - **Proxy**: Controls access to the real object but doesn't necessarily modify its interface.
+
+In summary, while the Adapter pattern focuses on making two interfaces work together, the Proxy pattern is more about controlling access to an object and providing additional functionality.
