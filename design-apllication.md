@@ -67,4 +67,33 @@ Encourages code reusability as focused and specialized modules can be used in di
 - Minimize dependencies between modules by using well-defined interfaces.
 - Use design patterns and principles such as the Single Responsibility Principle (SRP) and the Dependency Inversion Principle (DIP) to guide the design.
 
-In summary, high cohesion and low coupling are essential principles in software design that contribute to building modular, flexible, and maintainable systems. These principles are particularly valuable in large and complex software projects.
+## Decoupling techniques
+
+Decoupling is a design principle that aims to reduce dependencies between different components or modules in a system. 
+
+1. Interfaces:
+    - Define clear and well-documented interfaces for modules. This allows different modules to communicate through standardized contracts without needing to know the internal details of each other.
+2. Abstraction:
+    - Use abstraction to hide the implementation details of a component. This allows changes to be made to the underlying implementation without affecting the components that depend on it.
+3. Dependency Injection:
+    - Instead of hardcoding dependencies within a module, inject them from the outside. This reduces the module's reliance on specific implementations and makes it easier to swap out components.
+4. Inversion of Control (IoC) Containers:
+    - IoC containers manage the creation and lifetime of objects, allowing dependencies to be injected automatically. This promotes a loosely coupled design by removing the responsibility of object creation from the components.
+5. Event-Driven Architecture:
+    - Use events to enable communication between different parts of a system without direct dependencies. Components can subscribe to events and react to changes, promoting a more decoupled and asynchronous communication model.
+6. Message Queues:
+    - Introduce message queues to decouple the sender and receiver of messages. This allows different parts of a system to communicate asynchronously without direct connections.
+7. Publish-Subscribe Pattern:
+    - Implement the publish-subscribe pattern, where components can subscribe to events or messages without knowing the source. This promotes loose coupling by allowing components to react to changes without direct dependencies.
+8. Service-Oriented Architecture (SOA):
+    - Decompose a system into independent services that communicate through well-defined interfaces. Each service is a separate entity with its own database and functionality, reducing dependencies between services.
+9. Microservices Architecture:
+    - Similar to SOA, microservices architecture breaks down a system into small, independent services. Each microservice is responsible for a specific business capability and communicates with other microservices through APIs.
+10. Adapter Pattern:
+    - Use the adapter pattern to convert the interface of a class into another interface that a client expects. This allows components with incompatible interfaces to work together.
+11. Proxy Pattern:
+    - Introduce a proxy between components to control access, provide additional functionality, or act as a placeholder. This can help in decoupling the client from the real subject.
+12. Data Transfer Objects (DTOs):
+    -Use DTOs to transfer data between different layers of an application. This helps decouple the data structure from the internal implementation.
+13. Mocking and Stubs:
+    - During testing, replace dependencies with mock objects or stubs. This allows testing components in isolation, reducing the impact of changes on other parts of the system.
