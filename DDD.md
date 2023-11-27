@@ -39,3 +39,7 @@ DDD promotes organizing the codebase into modules that reflect the structure of 
 
 Domain-Driven Design is not a one-size-fits-all solution, and its applicability may vary depending on the complexity and nature of the software project. 
 However, it provides a valuable set of principles and patterns that can help developers build more maintainable, flexible, and understandable software systems.
+
+## Diagram
+
+## Clean Architecture
