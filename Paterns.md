@@ -119,3 +119,33 @@ Consider a scenario where you have a large and resource-intensive object, and yo
     - **Proxy**: Controls access to the real object but doesn't necessarily modify its interface.
 
 In summary, while the Adapter pattern focuses on making two interfaces work together, the Proxy pattern is more about controlling access to an object and providing additional functionality.
+
+## Factory method vs Abstract factory
+
+### Factory Method Pattern:
+**Purpose:**
+- **Intent**: The Factory Method pattern defines an interface for creating an object but lets subclasses alter the type of objects that will be created. It promotes loose coupling by allowing a class to delegate the responsibility of instantiating its objects to its subclasses.
+
+### Key Components:
+- **Creator**: Declares the factory method, which returns an object of a type (usually an interface) declared in the Creator.
+- **ConcreteCreator**: Implements the factory method to create an instance of a concrete product.
+- **Product**: The interface or abstract class that represents the objects created by the factory method.
+- **ConcreteProduct**: The class that implements the Product interface or extends the abstract class.
+
+### Example Scenario:
+Consider a framework for document creation. The abstract Document class defines a method createPage(), and concrete subclasses like Resume or Report provide their own implementation of this method to create specific pages.
+
+### Abstract Factory Pattern:
+**Purpose:**
+- **Intent**: The Abstract Factory pattern provides an interface for creating families of related or dependent objects without specifying their concrete classes. It helps ensure that the created objects are compatible and can work together.
+
+### Key Components:
+- **AbstractFactory**: Declares a set of methods for creating each type of product within a family of products.
+- **ConcreteFactory**: Implements the methods declared in the `AbstractFactory` to create specific product objects.
+- **AbstractProduct**: Declares an interface for a type of product.
+- **ConcreteProduct**: Implements the `AbstractProduct` interface, representing a specific product.
+- **Client**: Uses the `AbstractFactory` and `AbstractProduct` interfaces to create families of related objects.
+
+### Example Scenario:
+Consider a GUI library where you need to create a set of related UI elements, such as buttons, text boxes, and checkboxes, for different platforms (e.g., Windows, macOS). An abstract factory can define methods to create buttons and text boxes, and concrete factories for each platform can provide their own implementations of these methods.
+
