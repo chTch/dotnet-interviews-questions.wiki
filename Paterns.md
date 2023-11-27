@@ -127,10 +127,10 @@ In summary, while the Adapter pattern focuses on making two interfaces work toge
 - **Intent**: The Factory Method pattern defines an interface for creating an object but lets subclasses alter the type of objects that will be created. It promotes loose coupling by allowing a class to delegate the responsibility of instantiating its objects to its subclasses.
 
 ### Key Components:
-- **Creator**: Declares the factory method, which returns an object of a type (usually an interface) declared in the Creator.
+- **Creator**: Declares the factory method, which returns an object of a type (usually an interface) declared in the` Creator`.
 - **ConcreteCreator**: Implements the factory method to create an instance of a concrete product.
 - **Product**: The interface or abstract class that represents the objects created by the factory method.
-- **ConcreteProduct**: The class that implements the Product interface or extends the abstract class.
+- **ConcreteProduct**: The class that implements the `Product` interface or extends the abstract class.
 
 ### Example Scenario:
 Consider a framework for document creation. The abstract Document class defines a method createPage(), and concrete subclasses like Resume or Report provide their own implementation of this method to create specific pages.
@@ -149,3 +149,16 @@ Consider a framework for document creation. The abstract Document class defines 
 ### Example Scenario:
 Consider a GUI library where you need to create a set of related UI elements, such as buttons, text boxes, and checkboxes, for different platforms (e.g., Windows, macOS). An abstract factory can define methods to create buttons and text boxes, and concrete factories for each platform can provide their own implementations of these methods.
 
+### Key Differences:
+1. **Scope:**
+    - **Factory Method**: Creates a single object, and its subclasses provide the specific implementation.
+    - **Abstract Factory**: Creates families of related or dependent objects, and its subclasses provide the specific implementations for each product in the family.
+2. **Number of Products:**
+    - **Factory Method**: Typically creates one product.
+    - **Abstract Factory**: Creates multiple related products.
+3. **Client Interaction:**
+    - **Factory Method**: The client directly calls the factory method to create an object.
+    - **Abstract Factory**: The client uses the abstract factory interface, which creates families of related objects.
+4. **Dependency:**
+    - **Factory Method**: The client depends on the abstract class and the concrete subclass.
+    - **Abstract Factory**: The client depends on the abstract factory and the abstract product interfaces.
