@@ -77,7 +77,7 @@ Decoupling is a design principle that aims to reduce dependencies between differ
     - Use abstraction to hide the implementation details of a component. This allows changes to be made to the underlying implementation without affecting the components that depend on it.
 3. [Dependency Injection](SOLID#dependency-injection):
     - Instead of hardcoding dependencies within a module, inject them from the outside. This reduces the module's reliance on specific implementations and makes it easier to swap out components.
-4. [Inversion of Control (IoC) Containers]():
+4. [Inversion of Control (IoC) Containers](https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion):
     - IoC containers manage the creation and lifetime of objects, allowing dependencies to be injected automatically. This promotes a loosely coupled design by removing the responsibility of object creation from the components.
 5. Event-Driven Architecture:
     - Use events to enable communication between different parts of a system without direct dependencies. Components can subscribe to events and react to changes, promoting a more decoupled and asynchronous communication model.
