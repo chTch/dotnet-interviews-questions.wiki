@@ -76,12 +76,16 @@ public static class IoCContainer
 		}
 	}
 ```
+
 usage
 
 ```C#
-		IoCContainer.Register<ILogger, ConsoleLogger>();
-
-		ILogger logger = IoCContainer.Resolve<ILogger>();
+{
+...
+  IoCContainer.Register<ILogger, ConsoleLogger>();
+  ILogger logger = IoCContainer.Resolve<ILogger>();
+...
+}
 ```
 
 Dependency injection (DI) software design pattern, which is a technique for achieving Inversion of Control (IoC) between classes and their dependencies.
