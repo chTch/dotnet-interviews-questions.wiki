@@ -1,9 +1,9 @@
 ## .Net framework vs Core vs Standart
 
- .NET Framework consists of two major components:
+.NET Framework consists of two major components:
 
- - *Common language runtime (CLR)* – which handles the execution of applications
- - *Base Class Library (BCL)* – which provides a library of tested and reusable code that developers can use in their applications
+* **Common language runtime (CLR)** – which handles the execution of applications
+*  **Base Class Library (BCL)** – which provides a library of tested and reusable code that developers can use in their applications
 
  The code written in any .NET supported language is compiled into a special language called Intermediate Language (IL) 
  and stored in assembly files. 
