@@ -44,7 +44,7 @@ pros:
  yielding execution when an await is reached and resuming execution when a background job has finished.
  
 
-** webfroms vs mvc
+##  webfroms vs mvc
  
  mvc:
 	- MVC focuses on separation of concern
@@ -61,7 +61,7 @@ pros:
 	
 
 	
-** GC - Dispose pattern (IDisposable)
+## GC - Dispose pattern (IDisposable)
 
  Garbage collector (GC) is a process that automatically manages memory in .NET Framework, 
  freeing up memory that is no longer needed by your program. 
@@ -80,7 +80,7 @@ pros:
  In C#, you can use the using statement to automatically call Dispose() on an object that implements IDisposable, 
  which makes it easy to ensure that unmanaged resources are properly released.
 
-** Interfaces vs Abstract classes
+## Interfaces vs Abstract classes
  In C#, both interfaces and abstract classes are used to define contracts that can be implemented by other classes.
  
  Interface 
