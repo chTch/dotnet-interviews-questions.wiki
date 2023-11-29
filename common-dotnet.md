@@ -102,7 +102,7 @@ pros:
 	- Abstract classes are useful when you want to provide a base implementation for a family of related classes. 
 		They are also useful when you want to define a class that cannot be instantiated on its own, but can be used as a base class for other classes.
 		
-** Authentication vs Authorization
+## Authentication vs Authorization
  Authentication ensures that a user is who they claim to be, 
  while, Authorization determines whether the user has the necessary permissions or rights to perform a specific action. 
  
@@ -116,26 +116,15 @@ pros:
 	Optionally, configuring a sign-out URL to properly handle sign out in a Single Sign On (SSO) scenario. 
 	
 
-** ORM benefits
+## ORM benefits
  The Entity Framework is an Object-Relational Mapping (ORM) framework that allows developers to work with relational databases in an object-oriented fashion. 
  Here are some benefits of using Entity Framework or any ORM:
 
-	- Increased productivity: ORM tools like Entity Framework can help increase developer productivity by allowing them to work with databases 
-		using familiar object-oriented concepts rather than having to write SQL code for every database operation.
-
-	- Reduced development time: With an ORM tool, developers can create a database schema and mapping to entities quickly and easily. 
-	This reduces the amount of time spent on writing complex SQL queries or database migrations.
-
-	- Improved code maintainability: ORM tools like Entity Framework make it easier to manage changes to the data model 
-		by providing an abstraction layer between the database and application. This makes it easier to make changes 
-		to the database schema without affecting the code that accesses it.
-
-	- Improved data access performance: ORM tools like Entity Framework can help improve data access performance by caching data, 
-		optimizing queries, and reducing the number of round-trips to the database.
-
-	- Better security: ORM tools can help protect against SQL injection attacks by providing a safe way to pass parameters to the database.
-
-	- Cross-platform compatibility: Many ORM tools, including Entity Framework, can work with multiple database platforms, 
-		making it easier to write applications that can be deployed across different environments.
+- Increased productivity: ORM tools like Entity Framework can help increase developer productivity by allowing them to work with databases using familiar object-oriented concepts rather than having to write SQL code for every database operation.
+- Reduced development time: With an ORM tool, developers can create a database schema and mapping to entities quickly and easily. This reduces the amount of time spent on writing complex SQL queries or database migrations.
+- Improved code maintainability: ORM tools like Entity Framework make it easier to manage changes to the data model by providing an abstraction layer between the database and application. This makes it easier to make changes to the database schema without affecting the code that accesses it.
+- Improved data access performance: ORM tools like Entity Framework can help improve data access performance by caching data, optimizing queries, and reducing the number of round-trips to the database.
+- Better security: ORM tools can help protect against SQL injection attacks by providing a safe way to pass parameters to the database.
+- Cross-platform compatibility: Many ORM tools, including Entity Framework, can work with multiple database platforms, making it easier to write applications that can be deployed across different environments.
 
 Overall, Entity Framework and other ORM tools can simplify database interactions, improve productivity, and help create more maintainable and secure applications.
