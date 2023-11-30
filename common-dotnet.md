@@ -31,17 +31,13 @@ pros:
 	
 ## async await
 
- Asynchrony is a part of concurrency task, builds on Task-based Asynchronous Pattern (TAP) and async/await keywords on methods.
- other part is parallelism can be using the Task Parallel Library.
+Asynchrony is a part of concurrency task, builds on Task-based Asynchronous Pattern (TAP) and async/await keywords on methods other part is parallelism can be using the Task Parallel Library.
 
- two cases:
-	-  I/O-bound needs (such as requesting data from a network, accessing a database, or reading and writing to a file system)
-		await an operation that returns Task or Task<T> inside of any async method
-	-  CPU-bound code, such as performing an expensive calculation
-		used Task.Run() that started background thread 
+two cases:
+-  I/O-bound needs (such as requesting data from a network, accessing a database, or reading and writing to a file system) await an operation that returns Task or Task<T> inside of any async method
+-  CPU-bound code, such as performing an expensive calculation used Task.Run() that started background thread 
 
- the compiler transforms your code into a state machine that keeps track of things like 
- yielding execution when an await is reached and resuming execution when a background job has finished.
+the compiler transforms your code into a state machine that keeps track of things like yielding execution when an await is reached and resuming execution when a background job has finished.
  
 
 ##  webfroms vs mvc
