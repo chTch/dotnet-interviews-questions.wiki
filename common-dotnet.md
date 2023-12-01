@@ -50,66 +50,49 @@ the compiler transforms your code into a state machine that keeps track of thing
 	
  web form: 
  It was an attempt to transfer windows forms approach to the web.
-	- Web form based on functions and page behind code, i.e., there is code behind page for each view. 
-		You have to write code in that class related to this view only.
-	- Viewstate is used to maintain state of form in view. This also makes page heavy.
-	- user controls
+- Web form based on functions and page behind code, i.e., there is code behind page for each view. You have to write code in that class related to this view only.
+- Viewstate is used to maintain state of form in view. This also makes page heavy.
+- user controls
 	
+## GC - Dispose pattern (`IDisposable`)
 
-	
-## GC - Dispose pattern (IDisposable)
-
- Garbage collector (GC) is a process that automatically manages memory in .NET Framework, 
- freeing up memory that is no longer needed by your program. 
- It periodically checks the memory usage of your program and automatically removes objects 
- that are no longer being used, freeing up that memory for other objects to use. 
- This process happens in the background and is transparent.
+Garbage collector (GC) is a process that automatically manages memory in .NET Framework, freeing up memory that is no longer needed by your program. It periodically checks the memory usage of your program and automatically removes objects that are no longer being used, freeing up that memory for other objects to use. 
+This process happens in the background and is transparent.
  
- IDisposable is an interface in C# that provides a mechanism for releasing unmanaged resources such as file handles, 
- database connections, network connections, and so on. When an object implements IDisposable, 
- it means that the object has unmanaged resources that need to be released when the object is no longer needed.
+`IDisposable` is an interface in C# that provides a mechanism for releasing unmanaged resources such as file handles, database connections, network connections, and so on. When an object implements `IDisposable`, it means that the object has unmanaged resources that need to be released when the object is no longer needed.
 
- The IDisposable interface has a single method called Dispose(). 
- When the Dispose() method is called on an object that implements IDisposable, 
- it releases the unmanaged resources associated with that object. 
- It's important to call Dispose() on objects that implement IDisposable when they are no longer needed to avoid memory leaks and other issues. 
- In C#, you can use the using statement to automatically call Dispose() on an object that implements IDisposable, 
- which makes it easy to ensure that unmanaged resources are properly released.
+The `IDisposable` interface has a single method called Dispose(). When the `Dispose()` method is called on an object that implements `IDisposable`, it releases the unmanaged resources associated with that object. It's important to call `Dispose()` on objects that implement `IDisposable` when they are no longer needed to avoid memory leaks and other issues. In C#, you can use the using statement to automatically call `Dispose()` on an object that implements `IDisposable`, which makes it easy to ensure that unmanaged resources are properly released.
 
 ## Interfaces vs Abstract classes
  In C#, both interfaces and abstract classes are used to define contracts that can be implemented by other classes.
  
- Interface 
-	- It only defines the method and property signatures.
-	- A class can implement multiple interfaces, multiple inharitance
-	- all members are publilc
-	- cannot have constructors
-	- Interfaces are useful when you want to define a common behavior that can be implemented by different classes. 
-		They are also useful when you want to provide a way for unrelated classes to share common functionality.
+### Interface 
+- It only defines the method and property signatures.
+- A class can implement multiple interfaces, multiple inharitance
+- all members are publilc
+- cannot have constructors
+- Interfaces are useful when you want to define a common behavior that can be implemented by different classes. They are also useful when you want to provide a way for unrelated classes to share common functionality.
  
- Abstract class
-	- An abstract class is a class that cannot be instantiated on its own. It can contain implementation code for some of its methods, 
-		but it can also declare abstract methods that must be implemented by any concrete subclass. 
-		It can also have fields, properties, and events.
-	- inherit from one abstract class. Abstract classes are inherited implicitly, 
-		which means that the subclass inherits all the members of the abstract class.
-	- can have different access modifiers, including public, protected, internal, and private.
-	- can have constructors, but they cannot be instantiated directly
-	- Abstract classes are useful when you want to provide a base implementation for a family of related classes. 
-		They are also useful when you want to define a class that cannot be instantiated on its own, but can be used as a base class for other classes.
+### Abstract class
+- An abstract class is a class that cannot be instantiated on its own. It can contain implementation code for some of its methods, but it can also declare abstract methods that must be implemented by any concrete subclass. It can also have fields, properties, and events.
+- inherit from one abstract class. Abstract classes are inherited implicitly, which means that the subclass inherits all the members of the abstract class.
+- can have different access modifiers, including public, protected, internal, and private.
+- can have constructors, but they cannot be instantiated directly
+- Abstract classes are useful when you want to provide a base implementation for a family of related classes. 
+They are also useful when you want to define a class that cannot be instantiated on its own, but can be used as a base class for other classes.
 		
 ## Authentication vs Authorization
- Authentication ensures that a user is who they claim to be, 
- while, Authorization determines whether the user has the necessary permissions or rights to perform a specific action. 
+Authentication ensures that a user is who they claim to be, 
+while, Authorization determines whether the user has the necessary permissions or rights to perform a specific action. 
  
- Main used ASP.NET Core Identity membership system.
- ASP.NET Core also supports using external authentication providers to let users sign in via OAuth 2.0 flows. 
+Main used ASP.NET Core Identity membership system.
+ASP.NET Core also supports using external authentication providers to let users sign in via OAuth 2.0 flows. 
  
- In all cases, you must complete an application registration procedure that is vendor dependent and that usually involves:
-	Getting a Client Application ID.
-	Getting a Client Application Secret.
-	Configuring a redirection URL, that's handled by the authorization middleware and the registered provider
-	Optionally, configuring a sign-out URL to properly handle sign out in a Single Sign On (SSO) scenario. 
+In all cases, you must complete an application registration procedure that is vendor dependent and that usually involves:
+* Getting a Client Application ID.
+* Getting a Client Application Secret.
+* Configuring a redirection URL, that's handled by the authorization middleware and the registered provider
+* Optionally, configuring a sign-out URL to properly handle sign out in a Single Sign On (SSO) scenario. 
 	
 
 ## ORM benefits
