@@ -52,7 +52,7 @@ There are several causes of heap fragmentation in .NET, including:
 
 There are several things you can do to prevent heap fragmentation in your .NET applications:
 
-* **Use smaller object sizes**: When possible, try to use smaller object sizes. This can help to reduce the amount of fragmentation that occurs.
+* The best strategy with very large objects is to allocate them once and then hold on to them and reuse them.
 
 * **Avoid pinning objects**: Pin objects only when absolutely necessary. Pinning objects can prevent the garbage collector from compacting the heap, which can lead to fragmentation.
 
