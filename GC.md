@@ -1,5 +1,7 @@
 # Garbage Collector
 
+## Overview
+
 The Garbage Collector (GC) in .NET is a component responsible for automatically managing the memory used by your application. Its primary purpose is to reclaim memory occupied by objects that are no longer in use, preventing memory leaks and improving the overall efficiency of memory usage.
 
 1. Automatic Memory Management:
@@ -65,3 +67,45 @@ There are several tools that you can use to monitor heap fragmentation in .NET, 
 * **Profilers**: Profilers can provide information about the allocation and deallocation of memory, which can help you to identify potential fragmentation problems.
 
 * **Heap dump tools**: Heap dump tools can create a snapshot of the managed heap at a particular point in time. This can be useful for analyzing the distribution of free space in the heap.
+
+## Memory Leaks
+
+They occur when an object is allocated but never deallocated, which means that the memory it occupies is never reclaimed by the garbage collector.
+
+### Common Causes of Memory Leaks in .NET
+
+1. Unmanaged Resource Leaks
+
+One of the most common causes of memory leaks is the failure to properly dispose of unmanaged resources. Unmanaged resources are resources that are not managed by the .NET garbage collector, such as files, sockets, and handles to native operating system objects. If these resources are not properly disposed of, they will continue to occupy memory until the application terminates.
+
+2. Static Variables
+
+Static variables are variables that are declared with the static keyword. These variables are shared by all instances of a class, and they are never garbage-collected. If a static variable holds a reference to an object, this object will never be garbage-collected, even if it is no longer needed.
+
+3. Unused Dispose Methods
+
+Many .NET objects implement the IDisposable interface, which means that they have a Dispose() method. This method should be called when an object is no longer needed to clean up any resources that it holds. If the Dispose() method is not called, the object will not be garbage-collected, and it will continue to occupy memory.
+
+4. Incorrect WPF Bindings
+
+WPF bindings can also cause memory leaks if they are not used correctly. When a binding is created, it creates a reference to the source object. If the source object is never garbage-collected, the binding will continue to hold a reference to it, even if the binding is no longer used.
+
+5. Threads that Never Terminate
+
+Threads that never terminate can also cause memory leaks. When a thread is created, it allocates a stack, which is a block of memory that the thread uses to store temporary data. If the thread never terminates, the stack will never be reclaimed, and it will continue to occupy memory.
+
+6. Capturing Members in Anonymous Methods
+
+Capturing members in anonymous methods can also cause memory leaks. When an anonymous method is created, it captures a reference to the outer scope. If the outer scope is never garbage-collected, the anonymous method will continue to hold a reference to it, even if the anonymous method is no longer used.
+
+7. Event memory leaks
+
+This can happen when a class subscribes to an event from another class and then forgets to unsubscribe from the event when it is no longer needed. This can prevent the event-emitting object from being garbage collected, which can eventually lead to a memory leak.
+
+### Monitoring and Debugging Memory Leaks
+
+There are several tools available for monitoring and debugging memory leaks in .NET applications. These tools can help you to identify the root cause of a memory leak and to track down the offending code. Some popular memory leak detection tools include:
+
+* **Visual Studio Profiler**: Visual Studio Profiler is a built-in tool in Visual Studio that can be used to track memory usage and identify potential memory leaks.
+
+* **GC Profiler**: GC Profiler is a free tool from _JetBrains_ that can be used to profile the garbage collection process and identify memory leaks.
