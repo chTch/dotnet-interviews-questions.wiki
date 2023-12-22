@@ -55,7 +55,6 @@ Protects a bounded context from outside influence. These can be external systems
 An entity in the domain:
 
 - Has a distinct identity
-
 - Can change over time
 
 Entities are the core building blocks of a domain model.
@@ -65,20 +64,14 @@ Entities are the core building blocks of a domain model.
 Value objects:
 
 - Immutable
-
 - No distinct identity
-
 - Represented by values
 
-We use Value objects to model properties of entities or other domain concepts.
+We use `Value objects` to model properties of entities or other domain concepts.
 
 5. Aggregates
 
-Aggregates group related entities and value objects into a single unit of consistency.
-
-The root entity is a gateway to access and change the objects inside.
-
-Its purpose is to maintain data consistency within a bounded context.
+`Aggregates` group related entities and value objects into a single unit of consistency. The root entity is a gateway to access and change the objects inside. Its purpose is to maintain data consistency within a bounded context.
 
 6. Domain events
 
