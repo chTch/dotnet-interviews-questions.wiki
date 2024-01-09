@@ -1,0 +1,120 @@
+## Sync vs Async
+
+In synchronous programming, operations are executed one after the other, and each operation must complete before the next one begins.
+In asynchronous compiler need to know what operator should **call** after async is **completed**, that is two reason why `Task` class looks like:
+
+```c#
+
+class MyTask
+{
+    private bool _completed;
+    private Exception? _error;
+    private Action<MyTask>? _continuation;
+    private ExecutionContext? _ec;
+    ...
+}
+
+```
+
+* `_continuation` refers to a piece of code that gets executed after the completion of an asynchronous operation. It allows you to specify what should happen once an asynchronous task finishes, whether it succeeds, fails, or is canceled.
+* `_completed` indicate is it done or not
+* `_error` - not null of fails
+
+`Task` is a protocol for asynchronous operations.
+
+If we add an **Iterator** to `Task` it will be a full picture. `Iterator` with `MoveNext()` show a current **state** of iteration with current values.
+
+```c#
+public static IEnumerable<int> Fib()
+{
+    int prev = 0, next = 1;
+    yield return prev;
+    yield return next;
+
+    while (true)
+    {
+        int sum = prev + next;
+        yield return sum;
+        prev = next;
+        next = sum;
+    }
+
+```
+
+```c#
+using IEnumerator<int> e = Fib().GetEnumerator();
+while (e.MoveNext())
+{
+    int i = e.Current;
+    if (i > 100) break;
+    Console.Write($"{i} ");
+}
+
+```
+[Go here for details](https://devblogs.microsoft.com/dotnet/how-async-await-really-works/)
+
+[and translation](https://habr.com/ru/articles/732738/)
+
+Example:
+```c#
+public async Task CopyStreamToStreamAsync(Stream source, Stream destination)
+{
+    var buffer = new byte[0x1000];
+    int numRead;
+    while ((numRead = await source.ReadAsync(buffer, 0, buffer.Length)) != 0)
+    {
+        await destination.WriteAsync(buffer, 0, numRead);
+    }
+}
+```
+
+Compiled version:
+
+```c#
+[AsyncStateMachine(typeof(<CopyStreamToStreamAsync>d__0))]
+public Task CopyStreamToStreamAsync(Stream source, Stream destination)
+{
+    <CopyStreamToStreamAsync>d__0 stateMachine = default;
+    stateMachine.<>t__builder = AsyncTaskMethodBuilder.Create();
+    stateMachine.source = source;
+    stateMachine.destination = destination;
+    stateMachine.<>1__state = -1;
+    stateMachine.<>t__builder.Start(ref stateMachine);
+    return stateMachine.<>t__builder.Task;
+}
+
+private struct <CopyStreamToStreamAsync>d__0 : IAsyncStateMachine
+{
+    public int <>1__state;
+    public AsyncTaskMethodBuilder <>t__builder;
+    public Stream source;
+    public Stream destination;
+    private byte[] <buffer>5__2;
+    private TaskAwaiter <>u__1;
+    private TaskAwaiter<int> <>u__2;
+
+    ...
+}
+```
+
+The compiler has generated a struct named `<CopyStreamToStreamAsync>d__0`, and it’s zero-initialized an instance of that struct on the stack. Importantly, if the async method completes synchronously, this state machine will never have left the stack. That means there’s no allocation associated with the state machine unless the method needs to complete asynchronously, meaning it `awaits` something that’s not yet completed by that point. 
+
+This struct is the state machine for the method, containing not only all of the transformed logic from what the developer wrote, but also fields for tracking the current position in that method as well as all of the “local” state the compiler lifted out of the method that needs to survive between `MoveNext` invocations. It’s the logical equivalent of the `IEnumerable<T>/IEnumerator<T>` implementation we saw in the iterator.
+
+After initializing the state machine, we see a call to [`AsyncTaskMethodBuilder.Create()`](https://github.com/dotnet/runtime/blob/6319039691477bf9296a0d62fd4a2491868966d8/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/AsyncTaskMethodBuilder.cs#L25).
+
+In this context, such a “builder” is something that knows how to create an instance of that type (the `Task` property), complete it either successfully and with a result if appropriate (`SetResult`) or with an exception (`SetException`), and handle hooking up continuations to awaited things that haven’t yet completed (`AwaitOnCompleted/AwaitUnsafeOnCompleted`). In the case of `System.Threading.Tasks.Task`, it is by default associated with the `AsyncTaskMethodBuilder`. Normally that association is provided via an `[AsyncMethodBuilder(...)]` attribute applied to the type, but Task is known specially to C# and so isn’t actually adorned with that attribute. As such, the compiler has reached for the builder to use for this async method, and is constructing an instance of it using the `Create` method that’s part of the pattern. Note that as with the state machine, `AsyncTaskMethodBuilder` is also a struct, so there’s no allocation here, either.
+
+The state machine is then populated with the arguments to this entry point method. Those parameters need to be available to the body of the method that’s been moved into `MoveNext`, and as such these arguments need to be stored in the state machine so that they can be referenced by the code on the subsequent call to MoveNext. The state machine is also initialized to be in the initial `-1` state. If `MoveNext` is called and the state is `-1`, we’ll end up starting logically at the beginning of the method.
+
+Now the most unassuming but most consequential line: a call to the builder’s [`Start`](https://github.com/dotnet/runtime/blob/6319039691477bf9296a0d62fd4a2491868966d8/src/libraries/System.Private.CoreLib/src/System/Runtime/CompilerServices/AsyncTaskMethodBuilder.cs#L32-L33) method. This is another part of the pattern that must be exposed on a type used in the return position of an async method, and it’s used to perform the initial `MoveNext` on the state machine. The builder’s` Start` method is effectively just this:
+
+```c#
+public void Start<TStateMachine>(ref TStateMachine stateMachine) where TStateMachine : IAsyncStateMachine
+{
+    stateMachine.MoveNext();
+}
+```
+
+
+
