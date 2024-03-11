@@ -1,8 +1,8 @@
-## SOLID 
+# SOLID 
 
 is an acronym that represents a set of design principles for writing maintainable and scalable software. These principles were introduced by Robert C. Martin and are widely used in object-oriented programming. The SOLID principles aim to create a flexible and robust software architecture that is easy to understand, extend, and maintain. The five SOLID principles are:
 
-### Single Responsibility Principle (SRP):
+## Single Responsibility Principle (SRP):
 
 A class should have only one reason to change, meaning that it should have only one responsibility or job.
 This principle encourages the idea that a class should have a single, well-defined purpose, and changes to that purpose should not affect other unrelated aspects of the system.
