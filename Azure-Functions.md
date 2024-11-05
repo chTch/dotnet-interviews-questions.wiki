@@ -151,7 +151,3 @@ To mitigate cold starts:
 - **Use Premium Plan**: It avoids cold starts by keeping instances warm.
 - **Proactive scaling**: Use **Azure Functions Proxies** to reduce the impact of cold starts.
 - **Prewarm instances**: Pre-warm function instances by using **warm-up HTTP requests** at regular intervals (in case of Consumption Plan).
-
----
-
-These questions will test both **technical depth** and **practical experience** with Azure Functions and related Azure services, ideal for a senior-level role.
