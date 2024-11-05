@@ -138,7 +138,7 @@ public void Start<TStateMachine>(ref TStateMachine stateMachine) where TStateMac
 }
 ```
 
-### AsyncLocal<T> vs ThreadLocal<T>
+## AsyncLocal<T> vs ThreadLocal<T>
 
 <html>
 <body>
