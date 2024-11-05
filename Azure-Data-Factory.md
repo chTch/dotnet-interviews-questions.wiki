@@ -88,7 +88,3 @@ Azure Data Factory provides several mechanisms for handling failures and retries
 4. **Failure scenarios**:
    - For example, if a Copy Activity fails due to a timeout or network error, ADF can automatically retry the activity based on the retry policy.
    - If retries are exhausted, you can have a fallback mechanism, like moving the failed files to a **quarantine folder** for manual review.
-
----
-
-These questions cover **key concepts** in ADF, from **pipeline structure** and **data movement** to **error handling** and **dynamic configurations**, providing a strong technical foundation for assessing a senior developer's understanding of the service.
